@@ -118,7 +118,7 @@ cd backend
 cp .env.example .env
 # Edit .env with your MongoDB Atlas URI, JWT_SECRET, and ADMIN_EMAIL / ADMIN_PASSWORD
 npm install
-npm run seed      # Creates only the admin account (hamza@gmail.com)
+npm run seed      # Creates only the admin account
 npm run dev       # Starts API on http://localhost:5000
 ```
 
@@ -131,7 +131,7 @@ npm run dev       # Starts React app on http://localhost:5173 (proxies /api -> :
 
 ### Admin & Organizer Account Setup
 No demo accounts are included.
-- **Admin account** is created from `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (defaulting to `hamza@gmail.com` / `Hamza@12` in `npm run seed`, and also auto-created on server startup when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set in environment variables).
+- **Admin account** is created from `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` and also auto-created on server startup when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set in environment variables).
 - **Organizer accounts**: Sign in as Admin, open **Users & Roles** (`/admin/users`), and click **Create Organizer / User** with role `Organizer`. You can then assign each organizer to specific events so they can manage only the events they are authorized for.
 - **Student accounts**: Students self-register from `/register`.
 
@@ -162,9 +162,9 @@ No demo accounts are included.
    - `JWT_SECRET` = a long random secret string (32+ characters)
    - `JWT_EXPIRES_IN` = `7d`
    - `CLIENT_URL` = your Vercel URL once deployed (e.g. `https://your-app.vercel.app`) — you can add comma-separated origins, e.g. `https://your-app.vercel.app,http://localhost:5173`
-   - `ADMIN_NAME` = `Hamza`
-   - `ADMIN_EMAIL` = `hamza@gmail.com`
-   - `ADMIN_PASSWORD` = `Hamza@12`
+   - `ADMIN_NAME` = 
+   - `ADMIN_EMAIL` = 
+   - `ADMIN_PASSWORD` = 
 5. Deploy and verify `https://<your-render-service>.onrender.com/api/health` returns `"database": "connected"`. The server automatically creates the admin account on first boot if it doesn't exist yet (no Render Shell required!).
 6. *(Optional)* You can also create the admin account locally via `cd backend && npm run seed`.
 
